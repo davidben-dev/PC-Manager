@@ -16,4 +16,16 @@ for area in ["System Overview", "Hardware", "Storage", "Monitoring"]:
     botao = ctk.CTkButton(menu, text=area)
     botao.pack(padx=20, pady=8)
 
+conteudo = ctk.CTkFrame(janela, fg_color="transparent")
+conteudo.pack(side="left", fill="both", expand=True, padx=20, pady=20)
+
+cartao = ctk.CTkFrame(conteudo, corner_radius=12)
+cartao.pack(fill="x", pady=10)
+
+nome_cartao = ctk.CTkLabel(cartao, text="Processador", font=("Segoe UI", 14))
+nome_cartao.pack(anchor="w", padx=20, pady=(15, 0))
+
+valor = ctk.CTkLabel(cartao, text="Nome do processador", font=("Segoe UI", 20, "bold"))
+valor.pack(anchor="w", padx=20, pady=(0, 15))
+
 janela.mainloop()
