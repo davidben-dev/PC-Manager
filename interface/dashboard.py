@@ -3,6 +3,8 @@ from modules.system import obter_sistema
 from modules.hardware import obter_cpu, obter_ram
 from modules.gpu import obter_gpus
 from modules.storage import obter_disco
+from modules.motherboard import obter_placa_mae
+
 
 ctk.set_appearance_mode("dark")
 
@@ -22,26 +24,33 @@ janela = ctk.CTk()
 janela.title("PC Manager")
 janela.geometry("900x550")
 
+
 menu = ctk.CTkFrame(janela, width=200, corner_radius=0)
 menu.pack(side="left", fill="y")
 
+
 logo = ctk.CTkLabel(menu, text="PC Manager", font=("Segoe UI", 22, "bold"))
 logo.pack(padx=20, pady=30)
+
 
 for area in ["System Overview", "Hardware", "Storage", "Monitoring"]:
     botao = ctk.CTkButton(menu, text=area)
     botao.pack(padx=20, pady=8)
 
+
 conteudo = ctk.CTkFrame(janela, fg_color="transparent")
 conteudo.pack(side="left", fill="both", expand=True, padx=20, pady=20)
+
 
 def limpar_tela():
     for item in conteudo.winfo_children():
         item.destroy()
 
+
 cpu = obter_cpu()
 gpus = ", ".join(obter_gpus())
 sistema = obter_sistema()
+placa_mae = obter_placa_mae()
 
 
 def mostrar_overview():
@@ -53,6 +62,7 @@ def mostrar_overview():
     criar_cartao(conteudo, "Sistema operacional", sistema)
     criar_cartao(conteudo, "Placa de vídeo", gpus)
 
+
 def mostrar_storage():
     limpar_tela()
     disco = obter_disco()
@@ -61,12 +71,28 @@ def mostrar_storage():
     criar_cartao(conteudo, "Espaço livre", f"{disco.livre:.1f} GB")
     criar_cartao(conteudo, "Espaço usado", f"{disco.percentual_usado():.1f}%")
 
-telas = {"System Overview": mostrar_overview, "Storage": mostrar_storage}
+
+def mostrar_hardware():
+    limpar_tela()
+
+    criar_cartao(conteudo, "Placa-mãe", placa_mae)
+    criar_cartao(conteudo, "Processador", cpu.nome)
+    criar_cartao(conteudo, "Núcleos e threads", f"{cpu.nucleos} núcleos, {cpu.threads} threads")
+
+
+telas = {
+    "System Overview": mostrar_overview,
+    "Hardware": mostrar_hardware,
+    "Storage": mostrar_storage,
+}
+
 
 for item in menu.winfo_children():
     if isinstance(item, ctk.CTkButton) and item.cget("text") in telas:
         item.configure(command=telas[item.cget("text")])
 
+
 mostrar_overview()
+
 
 janela.mainloop()
