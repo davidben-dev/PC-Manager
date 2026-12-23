@@ -19,6 +19,7 @@ def criar_cartao(area, titulo, texto):
 
     valor = ctk.CTkLabel(cartao, text=texto, font=("Segoe UI", 20, "bold"))
     valor.pack(anchor="w", padx=20, pady=(0, 15))
+    return valor
 
 
 janela = ctk.CTk()
@@ -83,11 +84,18 @@ def mostrar_hardware():
 
 def mostrar_monitoring():
     limpar_tela()
-    uso_cpu = psutil.cpu_percent()
-    ram = obter_ram()
+    texto_cpu = criar_cartao(conteudo, "Uso da CPU", "...")
+    texto_ram = criar_cartao(conteudo, "Uso da RAM", "...")
 
-    criar_cartao(conteudo, "Uso da CPU", f"{uso_cpu}%")
-    criar_cartao(conteudo, "Uso da RAM", f"{ram.uso}%")
+    def atualizar():
+        if not texto_cpu.winfo_exists():
+            return
+
+        texto_cpu.configure(text=f"{psutil.cpu_percent()}%")
+        texto_ram.configure(text=f"{obter_ram().uso}%")
+        janela.after(1000, atualizar)
+
+    atualizar()
 
 
 telas = {
