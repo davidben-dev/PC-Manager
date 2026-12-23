@@ -34,12 +34,16 @@ for area in ["System Overview", "Hardware", "Storage", "Monitoring"]:
 conteudo = ctk.CTkFrame(janela, fg_color="transparent")
 conteudo.pack(side="left", fill="both", expand=True, padx=20, pady=20)
 
-cpu = obter_cpu()
-ram = obter_ram()
+def mostrar_overview():
+    cpu = obter_cpu()
+    ram = obter_ram()
 
-criar_cartao(conteudo, "Processador", cpu.nome)
-criar_cartao(conteudo, "Memória RAM", f"{ram.total:.1f} GB ({ram.uso}% em uso)")
-criar_cartao(conteudo, "Sistema operacional", obter_sistema())
-criar_cartao(conteudo, "Placa de vídeo", ", ".join(obter_gpus()))
+    criar_cartao(conteudo, "Processador", cpu.nome)
+    criar_cartao(conteudo, "Memória RAM", f"{ram.total:.1f} GB ({ram.uso}% em uso)")
+    criar_cartao(conteudo, "Sistema operacional", obter_sistema())
+    criar_cartao(conteudo, "Placa de vídeo", ", ".join(obter_gpus()))
+
+
+mostrar_overview()
 
 janela.mainloop()
