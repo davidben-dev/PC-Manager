@@ -1,6 +1,7 @@
 import customtkinter as ctk
 from modules.system import obter_sistema
 from modules.hardware import obter_cpu, obter_ram
+import psutil
 from modules.gpu import obter_gpus
 from modules.storage import obter_disco
 from modules.motherboard import obter_placa_mae
@@ -80,10 +81,20 @@ def mostrar_hardware():
     criar_cartao(conteudo, "Núcleos e threads", f"{cpu.nucleos} núcleos, {cpu.threads} threads")
 
 
+def mostrar_monitoring():
+    limpar_tela()
+    uso_cpu = psutil.cpu_percent()
+    ram = obter_ram()
+
+    criar_cartao(conteudo, "Uso da CPU", f"{uso_cpu}%")
+    criar_cartao(conteudo, "Uso da RAM", f"{ram.uso}%")
+
+
 telas = {
     "System Overview": mostrar_overview,
     "Hardware": mostrar_hardware,
     "Storage": mostrar_storage,
+    "Monitoring": mostrar_monitoring,
 }
 
 
