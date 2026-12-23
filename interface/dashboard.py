@@ -2,6 +2,7 @@ import customtkinter as ctk
 from modules.system import obter_sistema
 from modules.hardware import obter_cpu, obter_ram
 from modules.gpu import obter_gpus
+from modules.storage import obter_disco
 
 ctk.set_appearance_mode("dark")
 
@@ -34,15 +35,37 @@ for area in ["System Overview", "Hardware", "Storage", "Monitoring"]:
 conteudo = ctk.CTkFrame(janela, fg_color="transparent")
 conteudo.pack(side="left", fill="both", expand=True, padx=20, pady=20)
 
+def limpar_tela():
+    for item in conteudo.winfo_children():
+        item.destroy()
+
+cpu = obter_cpu()
+gpus = ", ".join(obter_gpus())
+sistema = obter_sistema()
+
+
 def mostrar_overview():
-    cpu = obter_cpu()
+    limpar_tela()
     ram = obter_ram()
 
     criar_cartao(conteudo, "Processador", cpu.nome)
     criar_cartao(conteudo, "Memória RAM", f"{ram.total:.1f} GB ({ram.uso}% em uso)")
-    criar_cartao(conteudo, "Sistema operacional", obter_sistema())
-    criar_cartao(conteudo, "Placa de vídeo", ", ".join(obter_gpus()))
+    criar_cartao(conteudo, "Sistema operacional", sistema)
+    criar_cartao(conteudo, "Placa de vídeo", gpus)
 
+def mostrar_storage():
+    limpar_tela()
+    disco = obter_disco()
+
+    criar_cartao(conteudo, "Capacidade do disco C", f"{disco.total:.1f} GB")
+    criar_cartao(conteudo, "Espaço livre", f"{disco.livre:.1f} GB")
+    criar_cartao(conteudo, "Espaço usado", f"{disco.percentual_usado():.1f}%")
+
+telas = {"System Overview": mostrar_overview, "Storage": mostrar_storage}
+
+for item in menu.winfo_children():
+    if isinstance(item, ctk.CTkButton) and item.cget("text") in telas:
+        item.configure(command=telas[item.cget("text")])
 
 mostrar_overview()
 
