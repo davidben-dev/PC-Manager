@@ -124,7 +124,6 @@ for item in menu.winfo_children():
         item.configure(command=telas[item.cget("text")])
 
 
-mostrar_overview()
-
-
-janela.mainloop()
+def iniciar():
+    mostrar_overview()
+    janela.mainloop()
