@@ -21,6 +21,12 @@ def criar_cartao(area, titulo, texto):
     valor.pack(anchor="w", padx=20, pady=(0, 15))
     return valor
 
+def criar_barra(cartao_texto):
+    barra = ctk.CTkProgressBar(cartao_texto.master, height=12)
+    barra.pack(fill="x", padx=20, pady=(0, 20))
+    barra.set(0)
+    return barra
+
 
 janela = ctk.CTk()
 janela.title("PC Manager")
@@ -86,13 +92,20 @@ def mostrar_monitoring():
     limpar_tela()
     texto_cpu = criar_cartao(conteudo, "Uso da CPU", "...")
     texto_ram = criar_cartao(conteudo, "Uso da RAM", "...")
+    barra_cpu = criar_barra(texto_cpu)
+    barra_ram = criar_barra(texto_ram)
 
     def atualizar():
         if not texto_cpu.winfo_exists():
             return
 
-        texto_cpu.configure(text=f"{psutil.cpu_percent()}%")
-        texto_ram.configure(text=f"{obter_ram().uso}%")
+        uso_cpu = psutil.cpu_percent()
+        uso_ram = obter_ram().uso
+
+        texto_cpu.configure(text=f"{uso_cpu}%")
+        texto_ram.configure(text=f"{uso_ram}%")
+        barra_cpu.set(uso_cpu / 100)
+        barra_ram.set(uso_ram / 100)
         janela.after(1000, atualizar)
 
     atualizar()
