@@ -3,7 +3,7 @@ from modules.system import obter_sistema
 from modules.hardware import obter_cpu, obter_ram
 import psutil
 from modules.gpu import obter_gpus
-from modules.storage import obter_disco
+from modules.storage import obter_disco, listar_unidades
 from modules.motherboard import obter_placa_mae
 
 
@@ -46,7 +46,7 @@ for area in ["System Overview", "Hardware", "Storage", "Monitoring"]:
     botao.pack(padx=20, pady=8)
 
 
-conteudo = ctk.CTkFrame(janela, fg_color="transparent")
+conteudo = ctk.CTkScrollableFrame(janela, fg_color="transparent")
 conteudo.pack(side="left", fill="both", expand=True, padx=20, pady=20)
 
 
@@ -73,11 +73,15 @@ def mostrar_overview():
 
 def mostrar_storage():
     limpar_tela()
-    disco = obter_disco()
 
-    criar_cartao(conteudo, "Capacidade do disco C", f"{disco.total:.1f} GB")
-    criar_cartao(conteudo, "Espaço livre", f"{disco.livre:.1f} GB")
-    criar_cartao(conteudo, "Espaço usado", f"{disco.percentual_usado():.1f}%")
+    for unidade in listar_unidades():
+        disco = obter_disco(unidade)
+        usado = disco.percentual_usado()
+        texto = f"{disco.livre:.1f} GB livres de {disco.total:.1f} GB ({usado:.1f}% usado)"
+
+        valor = criar_cartao(conteudo, f"Disco {unidade}", texto)
+        barra = criar_barra(valor)
+        barra.set(usado / 100)
 
 
 def mostrar_hardware():

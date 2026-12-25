@@ -17,3 +17,7 @@ class Disco:
 def obter_disco(caminho="C:\\"):
     uso = psutil.disk_usage(caminho)
     return Disco(total=uso.total / GB, livre=uso.free / GB)
+
+def listar_unidades():
+    particoes = psutil.disk_partitions()
+    return [p.mountpoint for p in particoes if p.fstype and "cdrom" not in p.opts]
