@@ -123,11 +123,23 @@ telas = {
 }
 
 
-for item in menu.winfo_children():
-    if isinstance(item, ctk.CTkButton) and item.cget("text") in telas:
-        item.configure(command=telas[item.cget("text")])
+botoes = [item for item in menu.winfo_children() if isinstance(item, ctk.CTkButton)]
+
+
+def abrir_tela(nome):
+    for botao in botoes:
+        if botao.cget("text") == nome:
+            botao.configure(fg_color="#1f6aa5")
+        else:
+            botao.configure(fg_color="transparent")
+
+    telas[nome]()
+
+
+for botao in botoes:
+    botao.configure(command=lambda nome=botao.cget("text"): abrir_tela(nome))
 
 
 def iniciar():
-    mostrar_overview()
-    janela.mainloop()
+        abrir_tela("System Overview")
+        janela.mainloop()
